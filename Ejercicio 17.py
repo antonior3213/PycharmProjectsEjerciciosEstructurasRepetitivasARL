@@ -1,3 +1,9 @@
+# Ejercicio 17
+# Una empresa les paga a sus empleados con base en las horas trabajadas en la semana.
+# Para esto, se registran los días que trabajó y las horas de cada día. Realice un
+# algoritmo para determinar el sueldo semanal de N trabajadores y además calcule cuánto
+# pagó la empresa por los N empleados.
+
 n_trabajadores = int(input("Ingrese la cantidad de trabajadores: "))
 total_empresa = 0
 for i in range(1, n_trabajadores + 1):

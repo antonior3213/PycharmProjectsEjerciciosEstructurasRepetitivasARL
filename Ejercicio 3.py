@@ -1,3 +1,7 @@
+# Ejercicio 3
+# Algoritmo que pida números hasta que se introduzca un cero. Debe imprimir la suma y la
+# media de todos los números introducidos.
+
 n = int(input("Ingrese un numero: "))
 suma = 0
 cantidad = 0

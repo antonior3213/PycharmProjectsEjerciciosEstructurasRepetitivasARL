@@ -1,7 +1,15 @@
-#Pedimos al usuario que introduzca un carácter
-v = input("Introduce un carácter: ")
-#Comprobamos que el dato introducido es una vocañ
-if v == "a" or v == "e" or v == "i" or v == "o":
-    print("Es una vocal")
-else:
-    print("No es una vocal")
+# Ejercicio 5
+# Algoritmo que pida caracteres e imprima ‘VOCAL’ si son vocales y ‘NO VOCAL’ en caso
+# contrario, el programa termina cuando se introduce un espacio.
+
+while True:
+    caracter = input("Introduce un carácter (espacio para salir): ")
+    if caracter == " ":
+        break
+    if len(caracter) != 1:
+        print("Introduce un solo carácter.")
+        continue
+    if caracter.lower() in "aeiouáéíóúü":
+        print("VOCAL")
+    else:
+        print("NO VOCAL")

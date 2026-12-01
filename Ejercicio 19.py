@@ -1,3 +1,7 @@
+# Ejercicio 19
+# Realizar un ejemplo de menú, donde podemos escoger las distintas opciones hasta que
+# seleccionamos la opción de “Salir”.
+
 #Realizar un ejemplo de menú, donde podemos escoger las distintas opciones hasta que seleccionamos la opción de “Salir”.
 boton1 = "Avanzar"
 boton2 = "Parar"
