@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicios de estructuras repetitivas</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #17283a; background: #edf2f6; }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.55; }
+header { background: #102b46; color: #fff; padding: 3rem 1rem 2.5rem; }
+header > div, main { width: min(100%, 56rem); margin: auto; }
+h1 { margin: 0 0 1.2rem; font-size: clamp(1.9rem, 5vw, 3.2rem); line-height: 1.1; }
+label { display: block; font-weight: 650; margin-bottom: .35rem; }
+input { font: inherit; color: #17283a; width: min(100%, 38rem); border: 2px solid #9aadc1; border-radius: .5rem; padding: .65rem .8rem; }
+input:focus-visible, pre:focus-visible { outline: 3px solid #299bd2; outline-offset: 3px; }
+#count { margin: .5rem 0 0; color: #dfedfb; }
+main { padding: 1.5rem 1rem; }
+article { background: #fff; border: 1px solid #d5e0ea; border-radius: .8rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1rem; }
+h2 { margin: 0; color: #153c61; line-height: 1.25; }
+h2 span { display: block; color: #263d52; font-size: .75em; margin-top: .25rem; }
+h3 { margin: 1rem 0 .45rem; font-size: 1rem; }
+.statement { white-space: pre-line; }
+pre { margin: 0; padding: 1rem; background: #eaf1f8; border-radius: .45rem; overflow: auto; tab-size: 4; }
+code { font: .9rem/1.6 Consolas, monospace; }
+.note { margin-bottom: 0; color: #35556e; font-size: .93rem; }
+</style>
+</head>
+<body>
+<header><div>
+<h1>Ejercicios de estructuras repetitivas</h1>
+<label for="query">Buscar en enunciados y código</label>
+<input id="query" type="search" placeholder="Ej. número primo, while o %">
+<p id="count" role="status">20 ejercicios</p>
+<noscript>Activa JavaScript para usar el buscador.</noscript>
+</div></header>
+<main>
+<p id="empty" hidden>No hay ejercicios que coincidan con la búsqueda.</p>
+<article>
+<h2>Ejercicio 1 <span>Factorial</span></h2>
+<p class="statement">Crea una aplicación que pida un número y calcule su factorial (El factorial de un número es el producto de todos los enteros entre 1 y el propio número y se representa por el número seguido de un signo de exclamación. Por ejemplo, 5! = 1x2x3x4x5=120),</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>n = int(input(&quot;Número: &quot;))
+while n &lt; 0:
+    n = int(input(&quot;Introduce un entero no negativo: &quot;))
+factorial = 1
+i = 1
+while i &lt;= n:
+    factorial = factorial * i
+    i = i + 1
+print(factorial)</code></pre>
+<p class="note">Se añade una comprobación para pedir de nuevo los enteros negativos.</p>
+</article>
+<article>
+<h2>Ejercicio 2 <span>Adivinar un número</span></h2>
+<p class="statement">Crea una aplicación que permita adivinar un número. La aplicación genera un número aleatorio del 1 al 100. A continuación, va pidiendo números y va respondiendo si el número a adivinar es mayor o menor que el introducido, además de los intentos que te quedan (tienes 10 intentos para acertarlo). El programa termina cuando se acierta el número (además te dice en cuantos intentos lo has acertado), si se llega al límite de intentos te muestra el número que había generado.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>import random
+
+numero = random.randint(1, 100)
+intentos = 0
+
+while intentos &lt; 10:
+    n = int(input(&quot;Número: &quot;))
+    intentos = intentos + 1
+    if n == numero:
+        print(&quot;Acertaste en&quot;, intentos, &quot;intentos&quot;)
+        break
+    if numero &gt; n:
+        print(&quot;El número es mayor&quot;)
+    else:
+        print(&quot;El número es menor&quot;)
+    print(&quot;Te quedan&quot;, 10 - intentos, &quot;intentos&quot;)
+
+if n != numero:
+    print(&quot;Perdiste. El número era&quot;, numero)</code></pre>
+
+</article>
+<article>
+<h2>Ejercicio 3 <span>Suma y media</span></h2>
+<p class="statement">Algoritmo que pida números hasta que se introduzca un cero. Debe imprimir la suma y la media de todos los números introducidos.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>n = int(input(&quot;Ingrese un numero: &quot;))
+suma = 0
+cantidad = 0
+while n != 0:
+    suma = suma + n
+    cantidad = cantidad + 1
+    n = int(input(&quot;Ingrese un numero: &quot;))
+if cantidad != 0:
+    division = suma / cantidad
+    print(&quot;La suma es &quot;, suma)
+    print(&quot;La cantidad es &quot;, cantidad)
+    print(&quot;La media es &quot;, division)
+else:
+    print(&quot;No se introdujo ningún número&quot;)</code></pre>
+
+</article>
+<article>
+<h2>Ejercicio 4 <span>Positivos, negativos y ceros</span></h2>
+<p class="statement">Realizar un algoritmo que pida números (se pedirá por teclado la cantidad de números a introducir). El programa debe informar de cuantos números introducidos son mayores que 0, menores que 0 e iguales a 0.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>ncantidad = int(input(&quot;Indique la cantidad de números que introducirá: &quot;))
+
+# Inicializamos los contadores a 0
+positivo = 0
+negativo = 0
+igual = 0
+
+while ncantidad &gt; 0:
+    # Pedimos un número al usuario
+    n = int(input(&quot;Introduce un número: &quot;))
+
+    # Comprobamos si el número es negativo
+    if n &lt; 0:
+        negativo = negativo + 1
+
+    # Comprobamos si el número es positivo
+    elif n &gt; 0:
+        positivo = positivo + 1
+
+    # Si no es positivo ni negativo, es igual a 0
+    else:
+        igual = igual + 1
+
+    # Restamos uno para indicar que queda un número menos
+    ncantidad = ncantidad - 1
+
+# Mostramos los resultados al terminar el bucle
+print(&quot;Los números positivos son: &quot;, positivo)
+print(&quot;Los números negativos son: &quot;, negativo)
+print(&quot;Los números 0 son: &quot;, igual)</code></pre>
+
+</article>
+<article>
+<h2>Ejercicio 5 <span>Vocales</span></h2>
+<p class="statement">Algoritmo que pida caracteres e imprima ‘VOCAL’ si son vocales y ‘NO VOCAL’ en caso contrario, el programa termina cuando se introduce un espacio.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>while True:
+    caracter = input(&quot;Introduce un carácter (espacio para salir): &quot;)
+    if caracter == &quot; &quot;:
+        break
+    if len(caracter) != 1:
+        print(&quot;Introduce un solo carácter.&quot;)
+        continue
+    if caracter.lower() in &quot;aeiouáéíóúü&quot;:
+        print(&quot;VOCAL&quot;)
+    else:
+        print(&quot;NO VOCAL&quot;)</code></pre>
+<p class="note">El código original solo leía un carácter y omitía la u. La solución repite la lectura hasta recibir un espacio y reconoce mayúsculas y vocales con tilde o diéresis.</p>
+</article>
+<article>
+<h2>Ejercicio 6 <span>Números pares</span></h2>
+<p class="statement">Escribir un programa que imprima todos los números pares entre dos números que se le pidan al usuario.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>n = int(input(&quot;Ingrese un numero: &quot;))
+n2 = int(input(&quot;Ingrese otro numero: &quot;))
+n, n2 = sorted((n, n2))
+for i in range(n, n2 + 1):
+    if i % 2 == 0:
+        print(i)</code></pre>
+<p class="note">Se admiten los dos órdenes de entrada y se incluyen los extremos pares.</p>
+</article>
+<article>
+<h2>Ejercicio 7 <span>Tabla de multiplicar</span></h2>
+<p class="statement">Realizar un algoritmo que muestre la tabla de multiplicar de un número introducido por teclado.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>numero = int(input(&quot;Introduce un número: &quot;))
+
+for i in range(1, 11):
+    print(f&quot;{numero} x {i} = {numero * i}&quot;)</code></pre>
+
+</article>
+<article>
+<h2>Ejercicio 8 <span>Intervalo abierto</span></h2>
+<p class="statement">Escribe un programa que pida el límite inferior y superior de un intervalo. Si el límite inferior es mayor que el superior lo tiene que volver a pedir. A continuación, se van introduciendo números hasta que introduzcamos el 0. Cuando termine el programa dará las siguientes informaciones:
+• La suma de los números que están dentro del intervalo (intervalo abierto).
+• Cuantos números están fuera del intervalo.
+• He informa si hemos introducido algún número igual a los límites del intervalo.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>inferior = int(input(&quot;Límite inferior: &quot;))
+superior = int(input(&quot;Límite superior: &quot;))
+
+while inferior &gt; superior:
+    print(&quot;El límite inferior no puede ser mayor que el superior.&quot;)
+    inferior = int(input(&quot;Límite inferior: &quot;))
+    superior = int(input(&quot;Límite superior: &quot;))
+
+suma = 0
+fuera = 0
+igual_limite = False
+
+numero = int(input(&quot;Número (0 para terminar): &quot;))
+
+while numero != 0:
+    if inferior &lt; numero &lt; superior:
+        suma += numero
+    elif numero &lt; inferior or numero &gt; superior:
+        fuera += 1
+    else:
+        igual_limite = True
+    numero = int(input(&quot;Número (0 para terminar): &quot;))
+
+print(&quot;Suma de los números dentro del intervalo:&quot;, suma)
+print(&quot;Números fuera del intervalo:&quot;, fuera)
+if igual_limite:
+    print(&quot;Se ha introducido algún número igual a un límite.&quot;)
+else:
+    print(&quot;No se ha introducido ningún número igual a los límites.&quot;)</code></pre>
+<p class="note">Se conserva el criterio del original: los valores iguales a los límites se informan por separado y quedan fuera del recuento de valores estrictamente exteriores. El cero termina la entrada.</p>
+</article>
+<article>
+<h2>Ejercicio 9 <span>Potencia</span></h2>
+<p class="statement">Escribe un programa que dados dos números, uno real (base) y un entero positivo (exponente), saque por pantalla el resultado de la potencia. No se puede utilizar el operador de potencia.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>base = float(input(&quot;Base: &quot;))
+exponente = int(input(&quot;Exponente (entero positivo): &quot;))
+
+while exponente &lt;= 0:
+    print(&quot;El exponente debe ser un entero positivo.&quot;)
+    exponente = int(input(&quot;Exponente (entero positivo): &quot;))
+
+resultado = 1
+for i in range(exponente):
+    resultado *= base
+
+print(f&quot;{base} elevado a {exponente} = {resultado}&quot;)</code></pre>
+
+</article>
+<article>
+<h2>Ejercicio 10 <span>Tablas del 1 al 5</span></h2>
+<p class="statement">Algoritmo que muestre la tabla de multiplicar de los números 1,2,3,4 y 5.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>#da la tablas de multiplicar del 1 al 5 d
+numero = 1
+while numero &lt;= 5:
+    for i in range(1, 11):
+        print(f&quot;{numero} x {i} = {numero * i}&quot;)
+    numero = numero + 1</code></pre>
+
+</article>
+<article>
+<h2>Ejercicio 11 <span>Número primo</span></h2>
+<p class="statement">Escribe un programa que diga si un número introducido por teclado es o no primo. Un número primo es aquel que sólo es divisible entre él mismo y la unidad. Nota: Es suficiente probar hasta la raíz cuadrada del número para ver si es divisible por algún otro número.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>import math
+
+numero = int(input(&quot;Introduce un número: &quot;))
+
+if numero &lt; 2:
+    es_primo = False
+else:
+    es_primo = True
+    for i in range(2, int(math.sqrt(numero)) + 1):
+        if numero % i == 0:
+            es_primo = False
+            break
+
+if es_primo:
+    print(f&quot;{numero} es primo&quot;)
+else:
+    print(f&quot;{numero} no es primo&quot;)</code></pre>
+<p class="note">En el ZIP original, el nombre del archivo es «Ejercicios 11.py».</p>
+</article>
+<article>
+<h2>Ejercicio 12 <span>Ahorro anual</span></h2>
+<p class="statement">Realizar un algoritmo para determinar cuánto ahorrará una persona en un año, si al final de cada mes deposita cantidades variables de dinero; además, se quiere saber cuánto lleva ahorrado cada mes.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>ahorro_total = 0
+
+for mes in range(1, 13):
+    deposito = float(input(f&quot;Depósito del mes {mes}: &quot;))
+    ahorro_total += deposito
+    print(f&quot;Mes {mes} -&gt; ahorrado: {ahorro_total:.2f} €&quot;)
+
+print(f&quot;Ahorro anual: {ahorro_total:.2f} €&quot;)</code></pre>
+
+</article>
+<article>
+<h2>Ejercicio 13 <span>Horas y sueldo en seis días</span></h2>
+<p class="statement">Una empresa tiene el registro de las horas que trabaja diariamente un empleado durante la semana (seis días) y requiere determinar el total de éstas, así como el sueldo que recibirá por las horas trabajadas.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>pago_hora = float(input(&quot;Pago por hora: &quot;))
+horas_totales = 0
+
+for dia in range(1, 7):
+    horas_totales += float(input(f&quot;Horas del día {dia}: &quot;))
+
+sueldo = horas_totales * pago_hora
+print(f&quot;Total de horas trabajadas: {horas_totales:g}&quot;)
+print(f&quot;Sueldo: {sueldo:.2f} €&quot;)</code></pre>
+<p class="note">El archivo original duplicaba el ejercicio 12. La solución nueva suma las horas de los seis días y calcula el sueldo con la tarifa por hora introducida.</p>
+</article>
+<article>
+<h2>Ejercicio 14 <span>Encuentro en carretera</span></h2>
+<p class="statement">Una persona se encuentra en el kilómetro 70 de una carretera, otra se encuentra en el km 150, los coches tienen sentido opuesto y tienen la misma velocidad. Realizar un programa para determinar en qué kilómetro de esa carretera se encontrarán.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>km1 = 70
+km2 = 150
+
+encuentro = (km1 + km2) / 2
+
+print(f&quot;Se encuentran en el km {encuentro}&quot;)</code></pre>
+<p class="note">Se usan las posiciones del enunciado, 70 y 150 km, para obtener el km 110.</p>
+</article>
+<article>
+<h2>Ejercicio 15 <span>Pagos en 20 meses</span></h2>
+<p class="statement">Una persona adquirió un producto para pagar en 20 meses. El primer mes pagó 10 €, el segundo 20 €, el tercero 40 € y así sucesivamente. Realizar un algoritmo para determinar cuánto debe pagar mensualmente y el total de lo que pagó después de los 20 meses.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>pago_mensual = 10
+total_pagado = 0
+for i in range(1, 21):
+    print(&quot;Págaras mensualmente: &quot;, pago_mensual)
+    total_pagado = total_pagado + pago_mensual
+    pago_mensual = pago_mensual * 2
+print(&quot;El total de lo que has pagado es: &quot;, total_pagado)</code></pre>
+
+</article>
+<article>
+<h2>Ejercicio 16 <span>Sueldos semanales</span></h2>
+<p class="statement">Una empresa les paga a sus empleados con base en las horas trabajadas en la semana. Realice un algoritmo para determinar el sueldo semanal de N trabajadores y, además, calcule cuánto pagó la empresa por los N empleados.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>n_trabajadores = int(input(&quot;Cuantos trabajadores trabajaron: &quot;))
+total_empresa = 0
+for i in range(1, n_trabajadores + 1):
+    n_horas = int(input(&quot;Introduce las horas que has trabajado esta semana: &quot;))
+    sueldo_x_horas = int(input(&quot;Introduce el dinero/hora: &quot;))
+    sueldo = sueldo_x_horas * n_horas
+    print(&quot;Sueldo semanal del trabajador: &quot;, sueldo)
+    total_empresa = total_empresa + sueldo
+print(&quot;La empresa pagó en total: &quot;, total_empresa)</code></pre>
+
+</article>
+<article>
+<h2>Ejercicio 17 <span>Sueldos con registro diario</span></h2>
+<p class="statement">Una empresa les paga a sus empleados con base en las horas trabajadas en la semana. Para esto, se registran los días que trabajó y las horas de cada día. Realice un algoritmo para determinar el sueldo semanal de N trabajadores y además calcule cuánto pagó la empresa por los N empleados.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>n_trabajadores = int(input(&quot;Ingrese la cantidad de trabajadores: &quot;))
+total_empresa = 0
+for i in range(1, n_trabajadores + 1):
+    horas_semana = 0
+    n_dias = int(input(&quot;¿Cuántos días trabajó? &quot;))
+    pago_hora = float(input(&quot;Ingrese el pago hora del trabajador: &quot;))
+    for j in range(1, n_dias + 1):
+        horas_dia = float(input(&quot;Ingrese las horas del trabajador: &quot;))
+        horas_semana = horas_semana + horas_dia
+    sueldo = pago_hora * horas_semana
+    print(&quot;Sueldo semanal del trabajador: &quot;, sueldo)
+    total_empresa = total_empresa + sueldo
+print(&quot;La empresa pagó en total: &quot;, total_empresa)</code></pre>
+
+</article>
+<article>
+<h2>Ejercicio 18 <span>Cronómetro</span></h2>
+<p class="statement">Hacer un programa que muestre un cronometro, indicando las horas, minutos y segundos.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>from time import monotonic, sleep
+
+inicio = monotonic()
+segundo_anterior = -1
+
+try:
+    while True:
+        transcurrido = monotonic() - inicio
+        segundos_totales = int(transcurrido)
+        if segundos_totales != segundo_anterior:
+            horas, resto = divmod(segundos_totales, 3600)
+            minutos, segundos = divmod(resto, 60)
+            print(f&quot;\r{horas:02d}:{minutos:02d}:{segundos:02d}&quot;, end=&quot;&quot;, flush=True)
+            segundo_anterior = segundos_totales
+        sleep(segundos_totales + 1 - transcurrido)
+except KeyboardInterrupt:
+    print()</code></pre>
+<p class="note">El código original recorría las horas sin medir el tiempo. Esta versión muestra el tiempo transcurrido. Pulsa Ctrl+C para detenerla.</p>
+</article>
+<article>
+<h2>Ejercicio 19 <span>Menú de opciones</span></h2>
+<p class="statement">Realizar un ejemplo de menú, donde podemos escoger las distintas opciones hasta que seleccionamos la opción de “Salir”.</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>#Realizar un ejemplo de menú, donde podemos escoger las distintas opciones hasta que seleccionamos la opción de “Salir”.
+boton1 = &quot;Avanzar&quot;
+boton2 = &quot;Parar&quot;
+boton3 = &quot;Salir&quot;
+
+eleccion = 0
+while eleccion != 3:
+    print(&quot;Elija una opcion valida&quot;)
+    print(&quot;1&quot;, boton1, &quot;2&quot;, boton2, &quot;3&quot;, boton3)
+    eleccion = int(input(&quot;Elije una opcion: &quot;))
+    if eleccion == 1:
+        print(&quot;Has elegido&quot;, boton1)
+    elif eleccion == 2:
+        print(&quot;Has elegido&quot;, boton2)
+    elif eleccion == 3:
+        print(&quot;Saliendo...&quot;)
+    else:
+        print(&quot;Opcion no valida&quot;)</code></pre>
+
+</article>
+<article>
+<h2>Ejercicio 20 <span>Primeros números primos</span></h2>
+<p class="statement">Mostrar en pantalla los N primero número primos. Se pide por teclado la cantidad de números primos que queremos mostrar</p>
+<h3>Solución en Python</h3>
+<pre tabindex="0"><code>n = int(input(&quot;Cantidad de primos: &quot;))
+
+cont = 0
+num = 2
+
+while cont &lt; n:
+    es_primo = True
+    for i in range(2, int(num ** 0.5) + 1):
+        if num % i == 0:
+            es_primo = False
+            break
+    if es_primo:
+        print(num)
+        cont += 1
+    num += 1</code></pre>
+<p class="note">Se elimina el bucle duplicado que se ejecutaba antes de pedir la cantidad de primos.</p>
+</article>
+</main>
+<script>
+const input = document.getElementById('query');
+const count = document.getElementById('count');
+const empty = document.getElementById('empty');
+const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+const entries = [...document.querySelectorAll('article')].map(card => ({
+    card,
+    text: normalize(['h2', '.statement', 'code'].map(selector =>
+        card.querySelector(selector).textContent).join('\n')),
+}));
+
+function filter() {
+    const terms = normalize(input.value).trim().split(/\s+/).filter(Boolean);
+    let visible = 0;
+    for (const {card, text} of entries) {
+        const match = terms.every(term => text.includes(term));
+        card.hidden = !match;
+        if (match) visible++;
+    }
+    count.textContent = visible === 1 ? '1 ejercicio' : visible + ' ejercicios';
+    empty.hidden = visible !== 0;
+}
+input.addEventListener('input', filter);
+window.addEventListener('pageshow', filter);
+filter();
+</script>
+</body>
+</html>
